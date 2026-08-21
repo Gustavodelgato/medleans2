@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Med Leans CRM — Inteligência Farmacêutica</title>
+  <meta name="description" content="Med Leans CRM — Plataforma de gestão farmacêutica com rastreamento de fabricante, IA e automações avançadas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== LOGIN SCREEN ===================== -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-blobs">
+      <div class="lb lb1"></div>
+      <div class="lb lb2"></div>
+      <div class="lb lb3"></div>
+    </div>
+    <div class="login-card">
+      <div class="login-logo">
+        <span class="logo-pill"><i class="fa-solid fa-capsules"></i></span>
+        <div>
+          <h1 class="brand-name">Med Leans</h1>
+          <p class="brand-tagline">Plataforma Farmacêutica Inteligente</p>
+        </div>
+      </div>
+      <p class="login-welcome">Bem-vindo de volta. Faça login para continuar.</p>
+      <div class="form-field">
+        <label>E-mail corporativo</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-envelope"></i>
+          <input type="email" id="loginEmail" value="admin@medleans.com.br" placeholder="admin@medleans.com.br">
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Senha</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" id="loginPass" value="••••••••" placeholder="••••••••">
+        </div>
+      </div>
+      <div class="login-options">
+        <label class="checkbox-label"><input type="checkbox" checked> Manter conectado</label>
+        <a href="#">Esqueci a senha</a>
+      </div>
+      <button class="btn-login" id="loginBtn">
+        <span>Acessar Plataforma</span>
+        <i class="fa-solid fa-arrow-right-long"></i>
+      </button>
+      <p class="login-footer">Med Leans © 2025 — Todos os direitos reservados</p>
+    </div>
+    <div class="login-visual">
+      <div class="login-visual-card">
+        <div class="lv-header">
+          <span class="lv-dot green"></span>
+          <span class="lv-title">Rastreamento Ativo</span>
+          <span class="live-badge">LIVE</span>
+        </div>
+        <div class="lv-stats">
+          <div class="lv-stat">
+            <span class="lv-num" id="animNum1">0</span>
+            <span class="lv-label">Produtos rastreados</span>
+          </div>
+          <div class="lv-stat">
+            <span class="lv-num" id="animNum2">0</span>
+            <span class="lv-label">Fabricantes conectados</span>
+          </div>
+          <div class="lv-stat">
+            <span class="lv-num" id="animNum3">0</span>
+            <span class="lv-label">Alertas hoje</span>
+          </div>
+        </div>
+        <div class="lv-feed" id="loginFeed">
+          <div class="lv-feed-item"><i class="fa-solid fa-circle-dot text-green"></i> <span>Eurofarma notificada — Lote L-4421 vendido</span></div>
+          <div class="lv-feed-item"><i class="fa-solid fa-triangle-exclamation text-amber"></i> <span>EMS — Alerta de temperatura no CD</span></div>
+          <div class="lv-feed-item"><i class="fa-solid fa-check-circle text-cyan"></i> <span>Sanofi recebeu relatório de rastreio #2284</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MAIN APP ===================== -->
+  <div class="app" id="mainApp" style="display:none;">
+    
+    <!-- Background ambience -->
+    <div class="app-blobs">
+      <div class="ab ab1"></div>
+      <div class="ab ab2"></div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="logo-pill sm"><i class="fa-solid fa-capsules"></i></span>
+        <div>
+          <span class="brand-name sm">Med Leans</span>
+          <span class="brand-tagline sm">CRM Farmacêutico</span>
+        </div>
+      </div>
+
+      <div class="sidebar-user-badge">
+        <img src="https://ui-avatars.com/api/?name=Ana+Souza&background=00d4ff&color=fff&size=64" class="user-avatar" alt="User">
+        <div class="user-info">
+          <span class="user-name">Ana Souza</span>
+          <span class="user-role">Diretora Comercial</span>
+        </div>
+        <span class="user-status-dot"></span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-label">PRINCIPAL</div>
+        <a class="nav-link active" data-view="dashboard">
+          <i class="fa-solid fa-chart-pie"></i><span>Dashboard</span>
+        </a>
+        <a class="nav-link" data-view="fabricante">
+          <i class="fa-solid fa-industry"></i><span>Rastreio do Fabricante</span>
+          <span class="nav-badge new">EXCLUSIVO</span>
+        </a>
+        <a class="nav-link" data-view="crm">
+          <i class="fa-solid fa-users"></i><span>CRM de Clientes</span>
+        </a>
+        <a class="nav-link" data-view="atendimento">
+          <i class="fa-solid fa-robot"></i><span>Atendimento com IA</span>
+          <span class="nav-badge live">LIVE</span>
+        </a>
+
+        <div class="nav-group-label">OPERAÇÕES</div>
+        <a class="nav-link" data-view="comercial">
+          <i class="fa-solid fa-briefcase"></i><span>Gestão Comercial</span>
+        </a>
+        <a class="nav-link" data-view="estoque">
+          <i class="fa-solid fa-boxes-stacked"></i><span>Estoque & Validade</span>
+        </a>
+        <a class="nav-link" data-view="automacoes">
+          <i class="fa-solid fa-bolt"></i><span>Automações IA</span>
+        </a>
+
+        <div class="nav-group-label">ANÁLISES</div>
+        <a class="nav-link" data-view="relatorios">
+          <i class="fa-solid fa-chart-line"></i><span>Relatórios</span>
+        </a>
+        <a class="nav-link" data-view="configuracoes">
+          <i class="fa-solid fa-sliders"></i><span>Configurações</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer-cta">
+        <i class="fa-solid fa-circle-info"></i>
+        <div>
+          <strong>Med Leans Pro</strong>
+          <p>Todos os módulos ativos</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-area">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h2 class="page-title" id="pageTitle">Dashboard</h2>
+          <div class="breadcrumb"><i class="fa-solid fa-house"></i> / <span id="breadcrumbText">Dashboard</span></div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Buscar produtos, clientes, fabricantes...">
+          </div>
+          <button class="topbar-icon-btn" id="notifBtn">
+            <i class="fa-solid fa-bell"></i>
+            <span class="dot-badge">4</span>
+          </button>
+          <button class="topbar-icon-btn">
+            <i class="fa-solid fa-gear"></i>
+          </button>
+          <div class="topbar-avatar">
+            <img src="https://ui-avatars.com/api/?name=Ana+Souza&background=00d4ff&color=fff&size=64" alt="User">
+          </div>
+        </div>
+      </header>
+
+      <!-- VIEWS WRAPPER -->
+      <div class="views-wrap" id="viewsWrap">
+
+        <!-- ====== VIEW: DASHBOARD ====== -->
+        <section class="view active" id="view-dashboard">
+          <div class="kpi-row">
+            <div class="kpi-card glass">
+              <div class="kpi-icon-wrap cyan"><i class="fa-solid fa-sack-dollar"></i></div>
+              <div class="kpi-body">
+                <span class="kpi-label">Receita Total (Mês)</span>
+                <span class="kpi-val">R$ 4,7M</span>
+                <span class="kpi-trend up"><i class="fa-solid fa-arrow-trend-up"></i> +18,4%</span>
+              </div>
+            </div>
+            <div class="kpi-card glass">
+              <div class="kpi-icon-wrap emerald"><i class="fa-solid fa-pills"></i></div>
+              <div class="kpi-body">
+                <span class="kpi-label">Produtos Distribuídos</span>
+                <span class="kpi-val">142.800</span>
+                <span class="kpi-trend up"><i class="fa-solid fa-arrow-trend-up"></i> +8,2%</span>
+              </div>
+            </div>
+            <div class="kpi-card glass">
+              <div class="kpi-icon-wrap violet"><i class="fa-solid fa-building-user"></i></div>
+              <div class="kpi-body">
+                <span class="kpi-label">Farmácias Parceiras</span>
+                <span class="kpi-val">238</span>
+                <span class="kpi-trend up"><i class="fa-solid fa-arrow-trend-up"></i> +12 novas</span>
+              </div>
+            </div>
+            <div class="kpi-card glass">
+              <div class="kpi-icon-wrap amber"><i class="fa-solid fa-industry"></i></div>
+              <div class="kpi-body">
+                <span class="kpi-label">Fabricantes Ativos</span>
+                <span class="kpi-val">27</span>
+                <span class="kpi-trend up"><i class="fa-solid fa-arrow-trend-up"></i> 100% notif.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <!-- Sales Chart -->
+            <div class="glass-panel p24" style="grid-column:span 2;">
+              <div class="panel-header">
+                <div>
+                  <h3>Crescimento de Distribuição — Últimos 12 Meses</h3>
+                  <p class="panel-sub">Volume distribuído e faturamento por período.</p>
+                </div>
+                <div class="panel-tabs">
+                  <button class="ptab active">Anual</button>
+                  <button class="ptab">Semestral</button>
+                  <button class="ptab">Mensal</button>
+                </div>
+              </div>
+              <div style="height:280px; position:relative;">
+                <canvas id="mainChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Live Feed -->
+            <div class="glass-panel p24">
+              <div class="panel-header">
+                <div>
+                  <h3>Feed de Fabricantes <span class="live-tag">LIVE</span></h3>
+                  <p class="panel-sub">Notificações em tempo real.</p>
+                </div>
+              </div>
+              <div class="feed-list" id="dashFeed"></div>
+            </div>
+
+            <!-- Top Products -->
+            <div class="glass-panel p24">
+              <div class="panel-header">
+                <h3>Top Produtos Distribuídos</h3>
+              </div>
+              <div class="top-products-list" id="topProductsList"></div>
+            </div>
+
+            <!-- Map-style Pharmacy Units -->
+            <div class="glass-panel p24" style="grid-column:span 2;">
+              <div class="panel-header">
+                <h3>Unidades Parceiras por Região</h3>
+                <button class="btn-outline-sm" id="exportDashBtn"><i class="fa-solid fa-download"></i> Exportar</button>
+              </div>
+              <div class="region-grid" id="regionGrid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====== VIEW: RASTREIO DO FABRICANTE ====== -->
+        <section class="view" id="view-fabricante">
+          <div class="fab-hero glass-panel">
+            <div class="fab-hero-left">
+              <span class="fab-hero-tag"><i class="fa-solid fa-satellite-dish"></i> Ferramenta Exclusiva Med Leans</span>
+              <h2>Rastreamento Pós-Fornecedor</h2>
+              <p>O fabricante acompanha em tempo real tudo o que acontece com seu produto após sair do fornecedor — vendas, devoluções, condições de armazenamento, validade e destino final.</p>
+            </div>
+            <div class="fab-hero-right">
+              <div class="hero-stat"><span id="heroTotal">0</span><label>Lotes monitorados</label></div>
+              <div class="hero-stat"><span id="heroNotif">0</span><label>Notif. enviadas (mês)</label></div>
+              <div class="hero-stat"><span id="heroPend">0</span><label>Pendentes de reportar</label></div>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="filter-bar glass-panel">
+            <div class="filter-group">
+              <label>Fabricante</label>
+              <select id="filterFab" class="sel">
+                <option value="all">Todos os Fabricantes</option>
+                <option>Eurofarma</option>
+                <option>EMS</option>
+                <option>Medley</option>
+                <option>Hypermarcas</option>
+                <option>Sanofi</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Estágio</label>
+              <select id="filterStage" class="sel">
+                <option value="all">Todos os Estágios</option>
+                <option>No Fornecedor</option>
+                <option>Em Distribuição</option>
+                <option>Em Farmácia</option>
+                <option>Vendido</option>
+                <option>Devolvido</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Condição</label>
+              <select id="filterCond" class="sel">
+                <option value="all">Todas</option>
+                <option>OK</option>
+                <option>Alerta</option>
+                <option>Crítico</option>
+              </select>
+            </div>
+            <button class="btn-primary-sm" id="applyFilterBtn"><i class="fa-solid fa-filter"></i> Aplicar Filtros</button>
+          </div>
+
+          <!-- Products Table -->
+          <div class="glass-panel">
+            <div class="table-header-row">
+              <h3>Rastreamento de Produtos por Lote</h3>
+              <button class="btn-outline-sm" id="notifyAllBtn"><i class="fa-solid fa-paper-plane"></i> Notificar Todos os Fabricantes</button>
+            </div>
+            <div class="table-scroll">
+              <table class="crm-table" id="trackingTable">
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" id="checkAll"></th>
+                    <th>Produto / Lote</th>
+                    <th>Fabricante</th>
+                    <th>Fornecedor</th>
+                    <th>Entrada</th>
+                    <th>Estágio Atual</th>
+                    <th>Condição</th>
+                    <th>Unidade / Destino</th>
+                    <th>Fab. Notificado</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="trackingBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Timeline Modal -->
+          <div class="modal-overlay" id="timelineModal">
+            <div class="modal-box glass-panel">
+              <button class="modal-close-btn" data-modal="timelineModal"><i class="fa-solid fa-xmark"></i></button>
+              <div class="modal-header-section">
+                <i class="fa-solid fa-route text-cyan" style="font-size:28px;"></i>
+                <div>
+                  <h3 id="timelineTitle">Jornada do Produto</h3>
+                  <p class="panel-sub" id="timelineSubtitle">Rastreamento completo do ciclo de vida</p>
+                </div>
+              </div>
+              <div class="timeline-steps" id="timelineSteps"></div>
+              <div class="modal-footer-row">
+                <button class="btn-primary-sm" id="openNotifyFromTimeline"><i class="fa-solid fa-paper-plane"></i> Notificar Fabricante</button>
+                <button class="btn-outline-sm" data-modal="timelineModal">Fechar</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notify Manufacturer Modal -->
+          <div class="modal-overlay" id="notifyModal">
+            <div class="modal-box glass-panel">
+              <button class="modal-close-btn" data-modal="notifyModal"><i class="fa-solid fa-xmark"></i></button>
+              <div class="modal-header-section">
+                <i class="fa-solid fa-satellite-dish text-emerald" style="font-size:28px;"></i>
+                <div>
+                  <h3>Envio de Dados ao Fabricante</h3>
+                  <p class="panel-sub">Notificando: <strong id="notifyFabName">—</strong></p>
+                </div>
+              </div>
+              <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">Payload de rastreabilidade sendo enviado via API segura:</p>
+              <pre class="json-block" id="notifyPayload"></pre>
+              <div class="notify-states">
+                <div class="notify-actions-row" id="notifyActionsRow">
+                  <button class="btn-outline-sm" data-modal="notifyModal">Cancelar</button>
+                  <button class="btn-primary-sm" id="confirmNotifyBtn"><i class="fa-solid fa-paper-plane"></i> Confirmar Envio</button>
+                </div>
+                <div class="notify-loading" id="notifyLoading" style="display:none;">
+                  <i class="fa-solid fa-spinner fa-spin text-cyan" style="font-size:28px;"></i>
+                  <p>Conectando à API do fabricante...</p>
+                </div>
+                <div class="notify-success" id="notifySuccess" style="display:none;">
+                  <i class="fa-solid fa-circle-check text-emerald" style="font-size:36px;"></i>
+                  <h4>Fabricante Notificado com Sucesso!</h4>
+                  <p id="notifySuccessMsg">Os dados de rastreabilidade foram entregues.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====== VIEW: CRM ====== -->
+        <section class="view" id="view-crm">
+          <div class="crm-top-bar">
+            <div class="crm-stats-row">
+              <div class="crm-mini-stat glass">
+                <i class="fa-solid fa-user-plus text-cyan"></i>
+                <div><strong>48</strong><span>Novos leads (mês)</span></div>
+              </div>
+              <div class="crm-mini-stat glass">
+                <i class="fa-solid fa-handshake text-emerald"></i>
+                <div><strong>23</strong><span>Contratos fechados</span></div>
+              </div>
+              <div class="crm-mini-stat glass">
+                <i class="fa-solid fa-clock-rotate-left text-amber"></i>
+                <div><strong>R$ 1.2M</strong><span>Pipeline em aberto</span></div>
+              </div>
+            </div>
+            <button class="btn-primary-sm" id="addLeadBtn"><i class="fa-solid fa-plus"></i> Novo Lead</button>
+          </div>
+          <div class="kanban-board" id="kanbanBoard"></div>
+        </section>
+
+        <!-- ====== VIEW: ATENDIMENTO IA ====== -->
+        <section class="view" id="view-atendimento">
+          <div class="chat-layout">
+            <div class="chat-sidebar glass-panel">
+              <h3 style="margin-bottom:12px;">Chats Ativos</h3>
+              <div class="chat-search-box">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Buscar conversa...">
+              </div>
+              <div class="chat-contacts" id="chatContacts"></div>
+            </div>
+            <div class="chat-window glass-panel">
+              <div class="chat-win-header">
+                <div class="chat-user">
+                  <img src="https://ui-avatars.com/api/?name=Farmacia+Bandeirantes&background=7c3aed&color=fff" class="chat-avatar" alt="">
+                  <div>
+                    <strong id="chatName">Farmácia Bandeirantes</strong>
+                    <span class="chat-status"><span class="dot-green"></span> Online</span>
+                  </div>
+                </div>
+                <span class="badge-ia"><i class="fa-solid fa-robot"></i> IA Ativa</span>
+              </div>
+              <div class="chat-messages" id="chatMessages">
+                <div class="msg ai"><div class="msg-bubble">Olá! Sou o assistente de IA da Med Leans. Como posso ajudar hoje? Posso consultar disponibilidade de produtos, status de lotes, ou rastrear pedidos. 💊</div><span class="msg-time">09:00</span></div>
+              </div>
+              <div class="chat-input-area">
+                <div class="ai-suggestions-bar" id="aiSuggestBar">
+                  <span class="ai-chip" data-msg="Quero consultar o status do meu pedido">📦 Status do pedido</span>
+                  <span class="ai-chip" data-msg="Preciso verificar a disponibilidade de Amoxicilina 500mg">💊 Verificar estoque</span>
+                  <span class="ai-chip" data-msg="Quero rastrear o lote L-8472">🔍 Rastrear lote</span>
+                </div>
+                <div class="chat-input-row">
+                  <input type="text" id="chatInput" placeholder="Digite sua mensagem...">
+                  <button id="sendChatBtn" class="btn-primary-sm"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====== VIEW: COMERCIAL ====== -->
+        <section class="view" id="view-comercial">
+          <div class="kpi-row">
+            <div class="kpi-card glass">
+              <div class="kpi-icon-wrap cyan"><i class="fa-solid fa-store"></i></div>
+              <div class="kpi-body">
+                <span class="kpi-label">Unidades Ativas</span>
+                <span class="kpi-val">238</span>
+                <span class="kpi-trend up"><i class="fa-solid fa-arrow-trend-up"></i> +12</span>
+              </div>
+            </div>
+            <div class="kpi-card glass">
+              <div class="kpi-icon-wrap emerald"><i class="fa-solid fa-trophy"></i></div>
+              <div class="kpi-body">
+                <span class="kpi-label">Meta Global</span>
+                <span class="kpi-val">91%</span>
+                <span class="kpi-trend up"><i class="fa-solid fa-arrow-trend-up"></i> No ritmo</span>
+              </div>
+            </div>
+            <div class="kpi-card glass">
+              <div class="kpi-icon-wrap violet"><i class="fa-solid fa-user-tie"></i></div>
+              <div class="kpi-body">
+                <span class="kpi-label">Representantes</span>
+                <span class="kpi-val">42</span>
+                <span class="kpi-trend up"><i class="fa-solid fa-arrow-trend-up"></i> +3</span>
+              </div>
+            </div>
+            <div class="kpi-card glass">
+              <div class="kpi-icon-wrap amber"><i class="fa-solid fa-handshake"></i></div>
+              <div class="kpi-body">
+                <span class="kpi-label">Ticket Médio</span>
+                <span class="kpi-val">R$ 19.700</span>
+                <span class="kpi-trend up"><i class="fa-solid fa-arrow-trend-up"></i> +7%</span>
+              </div>
+            </div>
+          </div>
+          <div class="glass-panel">
+            <div class="table-header-row">
+              <h3>Desempenho por Unidade Parceira</h3>
+              <button class="btn-outline-sm"><i class="fa-solid fa-download"></i> Exportar</button>
+            </div>
+            <div class="table-scroll">
+              <table class="crm-table" id="comercialTable">
+                <thead>
+                  <tr>
+                    <th>Unidade</th>
+                    <th>Cidade / UF</th>
+                    <th>Representante</th>
+                    <th>Receita (Mês)</th>
+                    <th>Meta</th>
+                    <th>Progresso</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="comercialBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====== VIEW: ESTOQUE ====== -->
+        <section class="view" id="view-estoque">
+          <div class="kpi-row">
+            <div class="kpi-card glass">
+              <div class="kpi-icon-wrap cyan"><i class="fa-solid fa-boxes-stacked"></i></div>
+              <div class="kpi-body">
+                <span class="kpi-label">Itens em Estoque</span>
+                <span class="kpi-val">142.800</span>
+                <span class="kpi-trend up"><i class="fa-solid fa-arrow-trend-up"></i> Saudável</span>
+              </div>
+            </div>
+            <div class="kpi-card glass">
+              <div class="kpi-icon-wrap amber"><i class="fa-solid fa-calendar-xmark"></i></div>
+              <div class="kpi-body">
+                <span class="kpi-label">Alertas de Validade</span>
+                <span class="kpi-val">14</span>
+                <span class="kpi-trend down"><i class="fa-solid fa-triangle-exclamation"></i> Atenção</span>
+              </div>
+            </div>
+            <div class="kpi-card glass">
+              <div class="kpi-icon-wrap violet"><i class="fa-solid fa-temperature-high"></i></div>
+              <div class="kpi-body">
+                <span class="kpi-label">Alertas de Temperatura</span>
+                <span class="kpi-val">3</span>
+                <span class="kpi-trend down"><i class="fa-solid fa-triangle-exclamation"></i> Crítico</span>
+              </div>
+            </div>
+            <div class="kpi-card glass">
+              <div class="kpi-icon-wrap emerald"><i class="fa-solid fa-rotate-left"></i></div>
+              <div class="kpi-body">
+                <span class="kpi-label">Devoluções (Mês)</span>
+                <span class="kpi-val">1,2%</span>
+                <span class="kpi-trend up"><i class="fa-solid fa-arrow-trend-up"></i> Abaixo da média</span>
+              </div>
+            </div>
+          </div>
+          <div class="glass-panel">
+            <div class="table-header-row">
+              <h3>Produtos com Alertas Ativos</h3>
+              <button class="btn-primary-sm" id="resolveAllBtn"><i class="fa-solid fa-check"></i> Resolver Selecionados</button>
+            </div>
+            <div class="table-scroll">
+              <table class="crm-table">
+                <thead>
+                  <tr>
+                    <th>Produto</th>
+                    <th>Fabricante</th>
+                    <th>Lote</th>
+                    <th>Tipo de Alerta</th>
+                    <th>Vencimento</th>
+                    <th>Qtd. em Risco</th>
+                    <th>Ação</th>
+                  </tr>
+                </thead>
+                <tbody id="estoqueBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====== VIEW: AUTOMAÇÕES ====== -->
+        <section class="view" id="view-automacoes">
+          <div class="glass-panel p24" style="margin-bottom:24px;">
+            <h3>Central de Automações Inteligentes</h3>
+            <p class="panel-sub">Configure e monitore gatilhos automáticos com base em IA para toda a operação farmacêutica.</p>
+          </div>
+          <div class="automations-grid" id="automationsGrid"></div>
+        </section>
+
+        <!-- ====== VIEW: RELATÓRIOS ====== -->
+        <section class="view" id="view-relatorios">
+          <div class="reports-grid">
+            <div class="glass-panel p24">
+              <h3>Vendas por Categoria Terapêutica</h3>
+              <div style="height:260px;position:relative;"><canvas id="catChart"></canvas></div>
+            </div>
+            <div class="glass-panel p24">
+              <h3>Taxa de Devoluções por Fabricante</h3>
+              <div style="height:260px;position:relative;"><canvas id="retChart"></canvas></div>
+            </div>
+            <div class="glass-panel p24" style="grid-column:span 2;">
+              <h3>Retenção de Clientes & Aquisição (12 meses)</h3>
+              <div style="height:260px;position:relative;"><canvas id="retentionChart"></canvas></div>
+            </div>
+            <div class="glass-panel p24">
+              <h3>Distribuição por Região</h3>
+              <div style="height:260px;position:relative;"><canvas id="regionChart"></canvas></div>
+            </div>
+            <div class="glass-panel p24">
+              <h3>Notificações aos Fabricantes (por mês)</h3>
+              <div style="height:260px;position:relative;"><canvas id="notifChart"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====== VIEW: CONFIGURAÇÕES ====== -->
+        <section class="view" id="view-configuracoes">
+          <div class="settings-grid">
+            <div class="glass-panel p24">
+              <h3><i class="fa-solid fa-industry text-cyan"></i> Integrações de Fabricantes</h3>
+              <div class="settings-form">
+                <div class="sf-group">
+                  <label>Endpoint API Eurofarma</label>
+                  <input type="text" class="sf-input" value="https://api.eurofarma-ficticia.com.br/v2/notify">
+                </div>
+                <div class="sf-group">
+                  <label>Endpoint API EMS</label>
+                  <input type="text" class="sf-input" value="https://api.ems-ficticia.com.br/v1/tracking">
+                </div>
+                <div class="sf-group">
+                  <label>Endpoint API Medley</label>
+                  <input type="text" class="sf-input" value="https://api.medley-ficticia.com.br/notify">
+                </div>
+                <div class="sf-group">
+                  <label>Chave de API Global (Med Leans)</label>
+                  <input type="password" class="sf-input" value="mlk_live_9a8b7c6d5e4f3g2h1i0j">
+                </div>
+                <button class="btn-primary-sm" id="saveIntBtn"><i class="fa-solid fa-floppy-disk"></i> Salvar Integrações</button>
+              </div>
+            </div>
+            <div class="glass-panel p24">
+              <h3><i class="fa-solid fa-bell text-amber"></i> Configurações de Alertas</h3>
+              <div class="settings-form">
+                <div class="sf-toggle-group">
+                  <div>
+                    <strong>Notificação Automática ao Fabricante</strong>
+                    <p>Ativa quando produto é vendido, devolvido ou tem desvio de qualidade.</p>
+                  </div>
+                  <label class="toggle-switch"><input type="checkbox" checked><span class="tslider"></span></label>
+                </div>
+                <div class="sf-toggle-group">
+                  <div>
+                    <strong>Alerta de Validade (60 dias)</strong>
+                    <p>Notifica gestores e fabricante 60 dias antes do vencimento.</p>
+                  </div>
+                  <label class="toggle-switch"><input type="checkbox" checked><span class="tslider"></span></label>
+                </div>
+                <div class="sf-toggle-group">
+                  <div>
+                    <strong>Alerta de Temperatura</strong>
+                    <p>Dispara ao detectar desvio de temperatura nos centros de distribuição.</p>
+                  </div>
+                  <label class="toggle-switch"><input type="checkbox" checked><span class="tslider"></span></label>
+                </div>
+                <div class="sf-toggle-group">
+                  <div>
+                    <strong>Reabastecimento Automático</strong>
+                    <p>Gera ordem de compra quando estoque mínimo é atingido.</p>
+                  </div>
+                  <label class="toggle-switch"><input type="checkbox"><span class="tslider"></span></label>
+                </div>
+                <button class="btn-primary-sm" id="saveAlertBtn"><i class="fa-solid fa-floppy-disk"></i> Salvar Alertas</button>
+              </div>
+            </div>
+            <div class="glass-panel p24" style="grid-column:span 2;">
+              <h3><i class="fa-solid fa-shield-halved text-violet"></i> Segurança & Acesso</h3>
+              <div class="settings-form" style="grid-template-columns: repeat(3,1fr);">
+                <div class="sf-group">
+                  <label>Autenticação em 2 Fatores</label>
+                  <select class="sf-input"><option>Ativado (Recomendado)</option><option>Desativado</option></select>
+                </div>
+                <div class="sf-group">
+                  <label>Tempo de Sessão</label>
+                  <select class="sf-input"><option>8 horas</option><option>4 horas</option><option>24 horas</option></select>
+                </div>
+                <div class="sf-group">
+                  <label>Nível de Acesso Padrão</label>
+                  <select class="sf-input"><option>Gerente</option><option>Operador</option><option>Visualizador</option></select>
+                </div>
+              </div>
+              <button class="btn-primary-sm" id="saveSecBtn" style="margin-top:16px;"><i class="fa-solid fa-floppy-disk"></i> Salvar Segurança</button>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /views-wrap -->
+    </div><!-- /main-area -->
+
+  </div><!-- /app -->
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
